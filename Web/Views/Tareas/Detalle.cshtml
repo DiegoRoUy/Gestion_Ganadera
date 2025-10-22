@@ -1,0 +1,57 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "Detalle";
+}
+
+<legend>Detalle Tareas</legend>
+
+
+@if (ViewBag.Peon == null)
+{
+    <div class="alert alert-danger">No se encontro el peon</div>
+}
+else
+{
+    @if (ViewBag.Peon.Tareas == null || ViewBag.Peon.Tareas.Count == 0)
+    {
+        <div class="alert alert-warning">El peon no tiene tareas</div>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Codigo</th>
+                    <th>Fecha inicio</th>
+                    <th>Descripcion</th>
+                    <th>Estado</th>
+                    <th>Fecha Fin</th>
+                    <th>Comentario</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (Tarea ta in ViewBag.Peon.Tareas)
+                {
+                    <tr>
+                        <td>@ta.Id</td>
+                        <td>@ta.FechaTarea.ToShortDateString()</td>
+                        <td>@ta.Descripcion</td>
+                        <td>@ta.MostrarEstado()</td>
+                        @if (ta.MostrarEstado() != "Pendiente")
+                        {
+                            <td>@ta.FechaFinTarea.ToShortDateString()</td>
+                        }
+                        else
+                        {
+                            <td>- </td>
+                        }
+                        <td>@ta.ComentarioTarea</td>
+
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

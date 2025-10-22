@@ -1,0 +1,40 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "AsignarAnimal";
+}
+
+<legend>Asignar Animal</legend>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (ViewBag.Exito != null)
+{
+    <div class="alert alert-success">@ViewBag.Exito</div>
+}
+<form method="post" action="~/potreros/AsignarAnimal">
+    <label>Caravana</label>
+
+    <select name="caravana">
+        @foreach (Animal a in ViewBag.Animales)
+        {
+            <option value="@a.Caravana">@a.Caravana</option>
+        }
+    </select>
+
+    <br />
+    <br />
+    <label>Potrero</label>
+    <select name="id">
+        @foreach (Potrero p in ViewBag.Potreros)
+        {
+            <option value="@p.Identificador">@p.Descripcion</option>
+        }
+    </select>
+
+    <br />
+    <br />
+    <input type="submit" value="Asignar a Potrero" />
+</form>
+

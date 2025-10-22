@@ -1,0 +1,45 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "RegistrarVacunacion";
+}
+
+<legend>Registrar Vacuna a un animal</legend>
+<br />
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+@if (ViewBag.Exito != null)
+{
+    <div class="alert alert-success">@ViewBag.Exito</div>
+}
+<form method="post" action="~/animales/RegistrarVacunacion">
+    <div class="form-group">
+        <label>Animal:</label>
+        <select name="caravana">
+            @foreach (Animal a in ViewBag.Animales)
+            {
+                <option value="@a.Caravana">@a.Caravana</option>
+            }
+        </select>
+    </div>
+    <br />
+    <div class="form-group">
+        <label>Vacuna:</label>
+        <select name="vacuna">
+            @foreach (Vacuna v in ViewBag.Vacunas)
+            {
+                <option value="@v.Nombre">@v.Nombre</option>
+            }
+        </select>
+    </div>
+    <br />
+    <div class="form-group">
+        <label>Fecha vacunacion:</label>
+        <input type="date" name="fecha" class="form-control" />
+    </div>
+    <br /> 
+    <br />
+    <input type="submit" value="Suministrar Vacuna" />
+</form>
+

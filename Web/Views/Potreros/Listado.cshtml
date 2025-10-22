@@ -1,0 +1,37 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<legend>Listado de Potreros</legend>
+
+@if (ViewBag.Potreros == null || ViewBag.Potreros.Count == 0)
+{
+    <div class="alert alert-danger">La lista no tiene registros</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>                
+                <th>Identificador</th>
+                <th>Descripción</th>
+                <th>Cantidad de Animales</th>
+                <th>Potencial precio de venta</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Potrero p in ViewBag.Potreros)
+            {
+                <tr>                 
+                    <td>@p.Identificador</td>
+                    <td>@p.Descripcion</td>
+                    <td>@p.Animales.Count</td>
+                    <td>@p.CalculoGananciaPorPotrero().ToString("F2")</td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}

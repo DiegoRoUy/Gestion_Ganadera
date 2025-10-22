@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    <div class="card" style="width: 20rem; margin: 70px auto;">
+        <div class="card-header">
+            <legend>Iniciar sesion</legend>
+        </div>
+        <div class="card-body">
+            <form action="~/Usuarios/LoginIngreso" method="post">
+                <div class="form-group">
+                    <label>Usuario</label>
+                    <input type="text" name="email" placeholder="Ingresar usuario..." class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Ingresar contraseña..." class="form-control" />
+                </div>
+                <br />
+                <input type="submit" value="Iniciar sesion"  class="btn btn-secondary" />
+            </form>
+
+        </div>
+    </div>

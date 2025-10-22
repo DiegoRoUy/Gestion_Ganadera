@@ -1,0 +1,52 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "ListadoPeones";
+}
+
+<legend>Listado de Peones</legend>
+
+@if (ViewBag.Peones == null || ViewBag.Peones.Count == 0)
+{
+    <div class="alert alert-danger">La lista no tiene registros</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Nombre</th>
+                <th>Fecha de Ingreso</th>
+                <th>Residente</th>
+                <th>Detalle de Tareas</th>
+
+            </tr>
+        </thead>
+        <tbody >
+           
+            @foreach (Peon p in ViewBag.Peones)
+            {
+                string retorno;
+                @if (p.Residente)
+                {
+                    retorno = "Si";
+                }
+                else
+                {
+                    retorno = "No";
+                }
+                <tr>
+                    <td>@p.Email</td>
+                    <td>@p.Nombre</td>
+                    <td>@p.FechaDeIngreso.ToShortDateString()</td>
+                    <td>@retorno</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary" href="~/Tareas/Detalle?email=@p.Email">Detalles</a>
+                    </td>
+                    
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}

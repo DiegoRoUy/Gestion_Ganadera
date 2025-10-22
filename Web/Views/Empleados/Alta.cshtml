@@ -1,0 +1,52 @@
+﻿@using Dominio;
+@model Peon;
+@{
+    ViewData["Title"] = "Alta";
+}
+
+<Legend>Regitrarse como peon</Legend>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (ViewBag.Exito != null)
+{
+    <div class="alert alert-success">@ViewBag.Exito</div>
+}
+
+
+
+<form method="post" action="~/empleados/ProcesarAltaPeon">
+
+    <div class="form-group">
+        <label>Email:</label>
+        <input class="form-control" type="text" placeholder="Ingrese email" name="Email" value="@Model.Email" />
+    </div>
+    <div class="form-group">
+        <label>Nombre:</label>
+        <input class="form-control" type="text" placeholder="Ingrese nombre" name="Nombre" value="@Model.Nombre" />
+    </div>
+    <div class="form-group">
+        <label>Contraseña:</label>
+        <input class="form-control" type="password" placeholder="Ingrese contraseña" name="Contrasenia" value="@Model.Contrasenia" />
+    </div>
+    <label>Residente:</label>
+    <select class="form-control" name="Residente" value="@Model.Residente">
+        @if (Model.Residente == true)
+        {
+            <option value="true" selected>Si</option>
+            <option value="false">No</option>
+        }
+        else if (Model.Residente == false)
+        {
+            <option value="true">Si</option>
+            <option value="false" selected>No</option>
+        }
+    </select>
+
+    <input type="submit" class="btn btn-secondary" value="Confirmar" />
+
+
+</form>

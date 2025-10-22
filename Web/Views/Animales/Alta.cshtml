@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Alta";
+}
+
+<legend>Alta de Bovino</legend>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (ViewBag.Exito != null)
+{
+    <div class="alert alert-success">@ViewBag.Exito</div>
+}           
+             
+     
+
+<form action="~/animales/ProcesarAltaBovino" method="post">
+
+    <div class="form-group">
+        <label>Caravana</label>
+        <input type="number" name="caravana" class="form-control" value="@ViewBag.Caravana" />
+    </div>
+    <div class="form-group">
+        <label>Sexo</label>
+        <select class="form-control" name="sexo" value="@ViewBag.Sexo">
+            @if (ViewBag.Sexo == null || ViewBag.Sexo == 1)
+            {
+                <option value="1" selected>Macho</option>
+                <option value="2">Hembra</option>
+            }
+            else if (ViewBag.Sexo == 2)
+            {
+                <option value="1">Macho</option>
+                <option value="2" selected>Hembra</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Raza</label>
+        <input type="text" name="raza" class="form-control" value="@ViewBag.Raza" />
+    </div>
+    <div class="form-group">
+        <label>Fecha de Nacimiento</label>
+        <input type="date" name="fechaNac" class="form-control" value="@ViewBag.Fecha" />
+    </div>
+    <div class="form-group">
+        <label>Costo de Alimentación</label>
+        <input type="number" name="costoAlimentacion" class="form-control" value="@ViewBag.CostoAlimentacion" />
+    </div>
+    <div class="form-group">
+        <label>Costo de Adquisición</label>
+        <input type="number" name="costoAdquisicion" class="form-control" value="@ViewBag.CostoAdquisicion" />
+    </div>
+    <div class="form-group">
+        <label>Peso Actual</label>
+        <input type="number" name="pesoActual" class="form-control" value="@ViewBag.PesoActual" />
+    </div>
+    <div class="form-group">
+        <label>Hibrido</label>
+        <select class="form-control" name="hibrido" value="@ViewBag.Hibrido">
+            @if (ViewBag.Hibrido == null || ViewBag.Hibrido == true)
+            {
+                <option value="true" selected>Si</option>
+                <option value="false">No</option>
+            }
+            else if (ViewBag.Hibrido == false)
+            {
+                <option value="true">Si</option>
+                <option value="false" selected>No</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Tipo de Alimentación</label>
+        <select class="form-control" name="tipoAlimentacion" value="@ViewBag.TipoAlimentacion">
+            @if (ViewBag.TipoAlimentacion == null || ViewBag.TipoAlimentacion == 1)
+            {
+                <option value="1" selected>Grano</option>
+                <option value="2">Pastura</option>
+            }
+            else if (ViewBag.TipoAlimentacion == 2)
+            {
+                <option value="1">Grano</option>
+                <option value="2" selected>Pastura</option>
+            }    
+        </select>
+    </div>
+
+    <br />
+
+    <input type="submit" class="btn btn-secondary" value="Crear" />
+</form>
+

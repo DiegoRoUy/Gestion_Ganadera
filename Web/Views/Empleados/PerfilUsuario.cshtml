@@ -1,0 +1,45 @@
+﻿@using Dominio;
+
+@{
+    ViewData["Title"] = "PerfilUsuario";
+}
+
+
+
+@if (ViewBag.Peon == null)
+{
+    <div class="alert alert-danger">No se encontro el peon</div>
+}
+else
+{
+    <div class="card" style="width: 18rem;">
+
+        <div class="card-body">
+            <h5 class="card-title">
+                Perfil Personal
+
+            </h5>
+            <large class="text-body-primary">@ViewBag.Peon.Nombre</large>
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Email: @ViewBag.Peon.Email</li>
+            <li class="list-group-item">Contraseña: @ViewBag.Peon.Contrasenia</li>
+            <li class="list-group-item">Fecha de ingreso: @ViewBag.Peon.FechaDeIngreso.ToShortDateString()</li>
+            @if (ViewBag.Peon.Residente == true)
+            {
+                <li class="list-group-item">Residente: Si</li>
+            }
+            else
+            {
+                <li class="list-group-item">Residente: No</li>
+            }
+        </ul>
+    </div>
+}
+
+
+
+
+
+
+

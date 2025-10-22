@@ -1,0 +1,41 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "AsignarTarea";
+}
+
+<Legend>Asignar Tarea</Legend>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (ViewBag.Exito != null)
+{
+    <div class="alert alert-success">@ViewBag.Exito</div>
+}
+
+<form action="~/tareas/AsignarTarea" method="post">
+
+    <div class="form-group">
+        <label>Peon</label>
+        <select name="email">
+            @foreach (Peon e in ViewBag.Peones)
+            {
+                <option value="@e.Email">@e.Nombre</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Descripcion:</label>
+        <input type="text" name="descripcion" class="form-control" value="@ViewBag.Descripcion" />
+    </div>
+    <div class="form-group">
+        <label>Fecha Inicio tarea:</label>
+        <input type="date" name="fechaTarea" class="form-control" value="@ViewBag.FechaTarea" />
+    </div>
+
+
+    <input type="submit" value="Asignar Tarea" />
+
+</form>

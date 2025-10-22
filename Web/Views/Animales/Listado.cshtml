@@ -1,0 +1,59 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<legend>Listado de Animales</legend>
+<br / />
+
+@if (ViewBag.Exito != null)
+{
+    <div class="alert alert-success">@ViewBag.Exito</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="get" action="~/animales/ListadoPorPesoYTipo">
+    <input type="number" placeholder="Ingrese un peso" name="peso" required />
+    <select class="form-control" name="tipo">
+        <option value="Seleccione">Seleccione Tipo..</option>
+        <option value="Bovino">Bovino</option>
+        <option value="Ovino">Ovino</option>
+    </select>
+    <br />
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">Buscar</button>
+        <a class="btn btn-secondary" href="~/Animales/Listado">Borrar filtros</a>
+    </div>
+
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            @if (ViewBag.TipoSeleccionado != null)
+            {
+                <th>Caravana</th>
+                <th>Tipo</th>
+                <th>Peso</th>
+                <th>Sexo</th>
+                <th>Potencial Ganancia</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Animal a in ViewBag.Animales)
+        {
+            <tr>
+                <td>@a.Caravana</td>
+                <td>@a.Tipo()</td>
+                <td>@a.PesoKGAnimal</td>
+                <td>@a.Sexo</td>
+                <td>@a.CalculoGananciaAnimal()</td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
